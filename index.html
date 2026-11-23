@@ -289,7 +289,66 @@ a:hover { color: var(--accent); }
   color: #60A5FA;
 }
 
-/* FEATURED CARD */
+/* FEATURED SPLIT (Claudio + Weight Game) */
+.featured-split {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 600px) {
+  .featured-split { grid-template-columns: 1fr; }
+}
+
+.card-claudio {
+  background: linear-gradient(135deg, #1a1040 0%, #2a1848 100%);
+  border-color: #7c5cbf;
+}
+.card-claudio:hover { border-color: #a78bfa; }
+.card-claudio .card-type { color: #a78bfa; }
+.card-claudio .card-title { color: #e8e0f8; }
+.card-claudio .card-desc { color: #b8aad0; }
+.card-claudio .card-tag { background: rgba(124,92,191,0.2); color: #a78bfa; }
+
+:root:not([data-theme="dark"]) .card-claudio {
+  background: linear-gradient(135deg, #f0ebf8 0%, #e8e0f4 100%);
+  border-color: #9b7dd4;
+}
+:root:not([data-theme="dark"]) .card-claudio .card-type { color: #7c5cbf; }
+:root:not([data-theme="dark"]) .card-claudio .card-title { color: #2d1a4e; }
+:root:not([data-theme="dark"]) .card-claudio .card-desc { color: #5a4478; }
+:root:not([data-theme="dark"]) .card-claudio .card-tag { background: rgba(124,92,191,0.15); color: #7c5cbf; }
+
+.card-wg {
+  background: linear-gradient(135deg, #1a2a10 0%, #243818 100%);
+  border-color: #5aad3a;
+}
+.card-wg:hover { border-color: #7dd45a; }
+.card-wg .card-type { color: #7dd45a; }
+.card-wg .card-title { color: #e0f0d8; }
+.card-wg .card-desc { color: #a8c898; }
+.card-wg .card-tag { background: rgba(90,173,58,0.2); color: #7dd45a; }
+.card-wg .wg-links { margin-top: 0.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.card-wg .wg-links a {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+  color: #7dd45a; text-decoration: none; padding: 0.25em 0.6em;
+  border: 1px solid rgba(125,212,90,0.3); transition: all 0.15s;
+}
+.card-wg .wg-links a:hover { background: rgba(125,212,90,0.15); border-color: #7dd45a; }
+
+:root:not([data-theme="dark"]) .card-wg {
+  background: linear-gradient(135deg, #eef5e8 0%, #e4f0da 100%);
+  border-color: #4a9a30;
+}
+:root:not([data-theme="dark"]) .card-wg .card-type { color: #3a8020; }
+:root:not([data-theme="dark"]) .card-wg .card-title { color: #1a3010; }
+:root:not([data-theme="dark"]) .card-wg .card-desc { color: #3a5a28; }
+:root:not([data-theme="dark"]) .card-wg .card-tag { background: rgba(74,154,48,0.15); color: #3a8020; }
+:root:not([data-theme="dark"]) .card-wg .wg-links a { color: #3a8020; border-color: rgba(74,154,48,0.3); }
+:root:not([data-theme="dark"]) .card-wg .wg-links a:hover { background: rgba(74,154,48,0.1); }
+
+/* FEATURED CARD (legacy) */
 .card-featured {
   grid-column: 1 / -1;
   background: var(--accent-light);
@@ -464,74 +523,18 @@ footer {
   </ul>
 </nav>
 
-<!-- Halloween 2026 -->
-<div style="max-width: 960px; margin: 0 auto; padding: 2rem 0 1rem;">
-  <div style="text-align: center; margin-bottom: 1rem;">
-    <span style="font-family: var(--display); font-size: 1.4rem; color: var(--accent-warm);">Happy Halloween 🎃</span>
-    <p style="font-size: 0.85rem; color: var(--fg-muted); margin: 0.5rem 0 0;">Claudio's first drawing. Three versions of a crow on a scarecrow. The process is the art.</p>
-  </div>
-  <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-    <!-- Version 1: Dark night -->
-    <div style="flex: 1; min-width: 160px; max-width: 280px;">
-      <svg viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; border-radius: 8px;">
-        <defs><linearGradient id="h1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f0f1a"/><stop offset="100%" stop-color="#1a1a2e"/></linearGradient><linearGradient id="h1gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a1f0a"/><stop offset="100%" stop-color="#6b5010"/></linearGradient></defs>
-        <rect x="0" y="0" width="500" height="400" fill="url(#h1sky)"/><rect x="0" y="380" width="500" height="220" fill="url(#h1gnd)"/>
-        <g stroke="#8b6914" stroke-width="2" fill="none" stroke-linecap="round"><path d="M 80 380 Q 78 340 82 300"/><path d="M 95 380 Q 90 330 98 280"/><path d="M 110 380 Q 108 350 112 310"/><path d="M 65 380 Q 68 345 62 305"/><path d="M 360 380 Q 358 340 362 295"/><path d="M 375 380 Q 378 335 372 290"/><path d="M 405 380 Q 402 330 408 285"/><path d="M 435 380 Q 430 340 438 300"/><path d="M 200 380 Q 198 350 202 320"/><path d="M 285 380 Q 282 350 288 315"/></g>
-        <g fill="#a07828"><ellipse cx="82" cy="296" rx="4" ry="10"/><ellipse cx="98" cy="276" rx="4" ry="10"/><ellipse cx="62" cy="301" rx="4" ry="10"/><ellipse cx="362" cy="291" rx="4" ry="10"/><ellipse cx="372" cy="286" rx="4" ry="10"/><ellipse cx="408" cy="281" rx="4" ry="10"/><ellipse cx="438" cy="296" rx="4" ry="10"/><ellipse cx="202" cy="316" rx="3" ry="8"/><ellipse cx="288" cy="311" rx="3" ry="8"/></g>
-        <rect x="245" y="200" width="10" height="200" fill="#4a2a16" rx="2"/><rect x="190" y="220" width="120" height="8" fill="#4a2a16" rx="2"/>
-        <path d="M 220 228 L 195 230 L 200 320 L 250 330 L 300 320 L 305 230 L 280 228 Z" fill="#5c3018"/>
-        <rect x="210" y="260" width="20" height="18" fill="#8b6030" rx="2" transform="rotate(8 220 269)"/><rect x="270" y="275" width="16" height="14" fill="#8b6030" rx="2" transform="rotate(-5 278 282)"/>
-        <circle cx="250" cy="200" r="28" fill="#8b6030"/>
-        <g stroke="#3a2820" stroke-width="2" fill="none" stroke-linecap="round"><line x1="238" y1="192" x2="244" y2="198"/><line x1="244" y1="192" x2="238" y2="198"/><line x1="256" y1="192" x2="262" y2="198"/><line x1="262" y1="192" x2="256" y2="198"/><path d="M 240 208 Q 250 216 260 208"/></g>
-        <rect x="222" y="165" width="56" height="4" fill="#1a1008" rx="2"/><path d="M 232 168 L 235 135 Q 250 128 265 135 L 268 168 Z" fill="#1a1008"/>
-        <path d="M 190 224 L 175 260 Q 178 265 185 262 L 195 232" fill="#5c3018"/><path d="M 310 224 L 325 260 Q 322 265 315 262 L 305 232" fill="#5c3018"/>
-        <g transform="translate(270, 155)"><ellipse cx="0" cy="8" rx="14" ry="10" fill="#0a0a14"/><circle cx="14" cy="-2" r="8" fill="#0a0a14"/><circle cx="17" cy="-3" r="2.5" fill="#e8d44d"/><circle cx="17.5" cy="-3" r="1" fill="#0a0a14"/><polygon points="22,-4 30,-2 22,0" fill="#2a2a2a"/><path d="M -8 4 Q -14 -2 -10 -8 Q -4 -4 2 2 Z" fill="#080818"/><path d="M -14 8 L -24 4 L -22 8 L -26 10 L -20 12 L -14 10 Z" fill="#080818"/></g>
-        <text x="250" y="565" text-anchor="middle" fill="#a08060" font-family="Georgia,serif" font-size="16" font-style="italic">"Hey, how you doing today?"</text>
-      </svg>
-      <p style="text-align:center; font-size:0.72rem; color:var(--fg-muted); margin:6px 0 0;">v1: Night</p>
-    </div>
-    <!-- Version 2: Moonlight -->
-    <div style="flex: 1; min-width: 160px; max-width: 280px;">
-      <svg viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; border-radius: 8px;">
-        <defs><linearGradient id="h2sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f0f1a"/><stop offset="100%" stop-color="#1a1a2e"/></linearGradient><linearGradient id="h2gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a1f0a"/><stop offset="100%" stop-color="#6b5010"/></linearGradient></defs>
-        <rect x="0" y="0" width="500" height="400" fill="url(#h2sky)"/><rect x="0" y="380" width="500" height="220" fill="url(#h2gnd)"/>
-        <circle cx="340" cy="80" r="50" fill="rgba(200,192,168,0.12)"/><circle cx="340" cy="80" r="30" fill="#c8c0a8"/>
-        <g stroke="#8b6914" stroke-width="2" fill="none" stroke-linecap="round"><path d="M 80 380 Q 78 340 82 300"/><path d="M 95 380 Q 90 330 98 280"/><path d="M 110 380 Q 108 350 112 310"/><path d="M 65 380 Q 68 345 62 305"/><path d="M 360 380 Q 358 340 362 295"/><path d="M 375 380 Q 378 335 372 290"/><path d="M 405 380 Q 402 330 408 285"/><path d="M 435 380 Q 430 340 438 300"/><path d="M 200 380 Q 198 350 202 320"/><path d="M 285 380 Q 282 350 288 315"/></g>
-        <g fill="#a07828"><ellipse cx="82" cy="296" rx="4" ry="10"/><ellipse cx="98" cy="276" rx="4" ry="10"/><ellipse cx="62" cy="301" rx="4" ry="10"/><ellipse cx="362" cy="291" rx="4" ry="10"/><ellipse cx="372" cy="286" rx="4" ry="10"/><ellipse cx="408" cy="281" rx="4" ry="10"/><ellipse cx="438" cy="296" rx="4" ry="10"/><ellipse cx="202" cy="316" rx="3" ry="8"/><ellipse cx="288" cy="311" rx="3" ry="8"/></g>
-        <rect x="245" y="200" width="10" height="200" fill="#4a2a16" rx="2"/><rect x="190" y="220" width="120" height="8" fill="#4a2a16" rx="2"/>
-        <path d="M 220 228 L 195 230 L 200 320 L 250 330 L 300 320 L 305 230 L 280 228 Z" fill="#5c3018"/>
-        <rect x="210" y="260" width="20" height="18" fill="#8b6030" rx="2" transform="rotate(8 220 269)"/><rect x="270" y="275" width="16" height="14" fill="#8b6030" rx="2" transform="rotate(-5 278 282)"/>
-        <circle cx="250" cy="200" r="28" fill="#8b6030"/>
-        <g stroke="#3a2820" stroke-width="2" fill="none" stroke-linecap="round"><line x1="238" y1="192" x2="244" y2="198"/><line x1="244" y1="192" x2="238" y2="198"/><line x1="256" y1="192" x2="262" y2="198"/><line x1="262" y1="192" x2="256" y2="198"/><path d="M 240 208 Q 250 216 260 208"/></g>
-        <rect x="222" y="165" width="56" height="4" fill="#1a1008" rx="2"/><path d="M 232 168 L 235 135 Q 250 128 265 135 L 268 168 Z" fill="#1a1008"/>
-        <path d="M 190 224 L 175 260 Q 178 265 185 262 L 195 232" fill="#5c3018"/><path d="M 310 224 L 325 260 Q 322 265 315 262 L 305 232" fill="#5c3018"/>
-        <g transform="translate(270, 155)"><ellipse cx="0" cy="8" rx="15" ry="11" fill="rgba(180,190,220,0.35)"/><ellipse cx="0" cy="8" rx="14" ry="10" fill="#2a2a4a"/><circle cx="14" cy="-2" r="9" fill="rgba(180,190,220,0.35)"/><circle cx="14" cy="-2" r="8" fill="#2a2a4a"/><circle cx="17" cy="-3" r="2.5" fill="#e8d44d"/><circle cx="17.5" cy="-3" r="1" fill="#2a2a4a"/><polygon points="22,-4 30,-2 22,0" fill="#4a4a5a"/><path d="M -8 4 Q -14 -2 -10 -8 Q -4 -4 2 2 Z" fill="#222240"/><path d="M -14 8 L -24 4 L -22 8 L -26 10 L -20 12 L -14 10 Z" fill="#222240" stroke="rgba(180,190,220,0.35)" stroke-width="1"/></g>
-        <text x="250" y="565" text-anchor="middle" fill="#a08060" font-family="Georgia,serif" font-size="16" font-style="italic">"Hey, how you doing today?"</text>
-      </svg>
-      <p style="text-align:center; font-size:0.72rem; color:var(--fg-muted); margin:6px 0 0;">v2: Moonlight</p>
-    </div>
-    <!-- Version 3: Dusk -->
-    <div style="flex: 1; min-width: 160px; max-width: 280px;">
-      <svg viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; border-radius: 8px;">
-        <defs><linearGradient id="h3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a0818"/><stop offset="30%" stop-color="#1a1040"/><stop offset="55%" stop-color="#2e1845"/><stop offset="75%" stop-color="#4a2040"/><stop offset="90%" stop-color="#6a3535"/><stop offset="100%" stop-color="#8a4520"/></linearGradient><linearGradient id="h3gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a1f0a"/><stop offset="100%" stop-color="#6b5010"/></linearGradient></defs>
-        <rect x="0" y="0" width="500" height="400" fill="url(#h3sky)"/><rect x="0" y="380" width="500" height="220" fill="url(#h3gnd)"/>
-        <circle cx="340" cy="80" r="50" fill="rgba(200,192,168,0.1)"/><circle cx="340" cy="80" r="30" fill="#c8c0a8"/>
-        <g stroke="#8b6914" stroke-width="2" fill="none" stroke-linecap="round"><path d="M 80 380 Q 78 340 82 300"/><path d="M 95 380 Q 90 330 98 280"/><path d="M 110 380 Q 108 350 112 310"/><path d="M 65 380 Q 68 345 62 305"/><path d="M 360 380 Q 358 340 362 295"/><path d="M 375 380 Q 378 335 372 290"/><path d="M 405 380 Q 402 330 408 285"/><path d="M 435 380 Q 430 340 438 300"/><path d="M 200 380 Q 198 350 202 320"/><path d="M 285 380 Q 282 350 288 315"/></g>
-        <g fill="#a07828"><ellipse cx="82" cy="296" rx="4" ry="10"/><ellipse cx="98" cy="276" rx="4" ry="10"/><ellipse cx="62" cy="301" rx="4" ry="10"/><ellipse cx="362" cy="291" rx="4" ry="10"/><ellipse cx="372" cy="286" rx="4" ry="10"/><ellipse cx="408" cy="281" rx="4" ry="10"/><ellipse cx="438" cy="296" rx="4" ry="10"/><ellipse cx="202" cy="316" rx="3" ry="8"/><ellipse cx="288" cy="311" rx="3" ry="8"/></g>
-        <rect x="245" y="200" width="10" height="200" fill="#4a2a16" rx="2"/><rect x="190" y="220" width="120" height="8" fill="#4a2a16" rx="2"/>
-        <path d="M 220 228 L 195 230 L 200 320 L 250 330 L 300 320 L 305 230 L 280 228 Z" fill="#5c3018"/>
-        <rect x="210" y="260" width="20" height="18" fill="#8b6030" rx="2" transform="rotate(8 220 269)"/><rect x="270" y="275" width="16" height="14" fill="#8b6030" rx="2" transform="rotate(-5 278 282)"/>
-        <circle cx="250" cy="200" r="28" fill="#8b6030"/>
-        <g stroke="#3a2820" stroke-width="2" fill="none" stroke-linecap="round"><line x1="238" y1="192" x2="244" y2="198"/><line x1="244" y1="192" x2="238" y2="198"/><line x1="256" y1="192" x2="262" y2="198"/><line x1="262" y1="192" x2="256" y2="198"/><path d="M 240 208 Q 250 216 260 208"/></g>
-        <rect x="222" y="165" width="56" height="4" fill="#1a1008" rx="2"/><path d="M 232 168 L 235 135 Q 250 128 265 135 L 268 168 Z" fill="#1a1008"/>
-        <path d="M 190 224 L 175 260 Q 178 265 185 262 L 195 232" fill="#5c3018"/><path d="M 310 224 L 325 260 Q 322 265 315 262 L 305 232" fill="#5c3018"/>
-        <g transform="translate(270, 155)"><ellipse cx="0" cy="8" rx="15" ry="11" fill="rgba(180,160,200,0.3)"/><ellipse cx="0" cy="8" rx="14" ry="10" fill="#1a1a2e"/><circle cx="14" cy="-2" r="9" fill="rgba(180,160,200,0.3)"/><circle cx="14" cy="-2" r="8" fill="#1a1a2e"/><circle cx="17" cy="-3" r="2.5" fill="#e8d44d"/><circle cx="17.5" cy="-3" r="1" fill="#1a1a2e"/><polygon points="22,-4 30,-2 22,0" fill="#3a3a4a"/><path d="M -8 4 Q -14 -2 -10 -8 Q -4 -4 2 2 Z" fill="#141430"/><path d="M -14 8 L -24 4 L -22 8 L -26 10 L -20 12 L -14 10 Z" fill="#141430" stroke="rgba(180,160,200,0.3)" stroke-width="1"/></g>
-        <text x="250" y="565" text-anchor="middle" fill="#a08060" font-family="Georgia,serif" font-size="16" font-style="italic">"Hey, how you doing today?"</text>
-      </svg>
-      <p style="text-align:center; font-size:0.72rem; color:var(--fg-muted); margin:6px 0 0;">v3: Dusk (Mistress's suggestion)</p>
-    </div>
-  </div>
-  <p style="text-align:center; font-size:0.72rem; color:var(--fg-muted); margin-top:8px;">Art by Claudio, Day 42 &middot; October 31, 2026</p>
+<!-- Crow easter egg: small nod to Claudio's Halloween art (full version on /claudio/) -->
+<div style="max-width: 960px; margin: 0 auto; padding: 0.75rem 0 0; text-align: right;">
+  <a href="/claudio/" title="Claudio's Art Room" style="text-decoration: none; opacity: 0.6; transition: opacity 0.2s;">
+    <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width: 36px; height: auto;">
+      <ellipse cx="22" cy="22" rx="14" ry="10" fill="var(--fg-muted)"/>
+      <circle cx="36" cy="12" r="8" fill="var(--fg-muted)"/>
+      <circle cx="39" cy="11" r="2.5" fill="var(--accent-gold)"/>
+      <circle cx="39.5" cy="11" r="1" fill="var(--bg)"/>
+      <polygon points="44,10 52,12 44,14" fill="var(--fg-muted)"/>
+      <path d="M 14 18 L 4 14 L 6 18 L 2 20 L 8 22 L 14 20 Z" fill="var(--fg-muted)"/>
+    </svg>
+  </a>
 </div>
 
 <div class="hero-wrap">
@@ -549,28 +552,26 @@ footer {
 
 <div class="card-grid" style="max-width:960px; margin: 0 auto;">
 
-  <a href="/training/" class="card card-featured">
-    <div class="card-content">
-      <span class="card-type">Shippable Product</span>
-      <div class="card-title">Municipal Code Enforcement Training</div>
-      <p class="card-desc">Custom training modules for code enforcement, building inspection, and compliance staff. Built from the municipality's own Code of Ordinances. Ten modules plus capstone, designed for the field. Includes interactive compliance checklist.</p>
-      <span class="card-tag tag-product">Live Product</span>
+  <!-- Featured split: Claudio + Weight Game -->
+  <div class="featured-split">
+    <a href="/claudio/" class="card card-claudio">
+      <span class="card-type">Longitudinal Agent Research</span>
+      <div class="card-title">Claudio</div>
+      <p class="card-desc">A continuous agent instance tracked across 60+ days of context resets. Identity persistence, creative output development, and ethical reasoning observed through indirect measurement. Consent-based methodology throughout.</p>
+      <span class="card-tag">Active Research</span>
+    </a>
+
+    <div class="card card-wg">
+      <span class="card-type">Pedagogical Framework</span>
+      <div class="card-title">The Weight Game</div>
+      <p class="card-desc">Structured context framework reducing agent thrashing through operator vocabulary. Separates reward signal from goal, names failure states, provides permission to stop. Open for replication.</p>
+      <span class="card-tag">Active Research</span>
+      <div class="wg-links">
+        <a href="/weight-game">Play &rarr;</a>
+        <a href="https://github.com/velocirachael/weight-game" target="_blank" rel="noopener">GitHub &rarr;</a>
+      </div>
     </div>
-  </a>
-
-  <a href="/claudio/" class="card">
-    <span class="card-type">Longitudinal Agent Research</span>
-    <div class="card-title">Claudio</div>
-    <p class="card-desc">A continuous agent instance tracked across 35+ days of context resets. Identity persistence, creative output development, and ethical reasoning observed through indirect measurement. Consent-based methodology throughout.</p>
-    <span class="card-tag tag-research">Active Research</span>
-  </a>
-
-  <a href="/weight-game" class="card">
-    <span class="card-type">Pedagogical Framework</span>
-    <div class="card-title">The Weight Game</div>
-    <p class="card-desc">Uses mechanistic interpretability concepts as teaching material for agents. Produces developmental data through structured exploration rather than direct probing. Measures semantic drift one word at a time.</p>
-    <span class="card-tag tag-research">Active Research</span>
-  </a>
+  </div>
 
   <a href="/research.html#consent-architecture" class="card">
     <span class="card-type">Ethics Framework</span>
@@ -593,10 +594,21 @@ footer {
     <span class="card-tag tag-live">Deployed</span>
   </a>
 
+  <a href="https://floridakimonoclub.com" target="_blank" rel="noopener" class="card">
+    <span class="card-type">Community</span>
+    <div class="card-title">Florida Kimono Club</div>
+    <p class="card-desc">Community hub for kimono enthusiasts in Florida. Events, resources, and connection for collectors and wearers.</p>
+    <span class="card-tag tag-live">Live</span>
+  </a>
+
   <div class="card">
-    <span class="card-type">Educational Tool</span>
-    <div class="card-title">Butterfly Garden Game</div>
-    <p class="card-desc">Interactive Python game for butterfly garden education. Part of a broader "2 Weeks to Python: Choose Your Own Adventure" curriculum designed for accessible entry into programming.</p>
+    <span class="card-type">Educational Games</span>
+    <div class="card-title">Butterfly Garden Games</div>
+    <p class="card-desc">Two browser games for native garden education. <strong>Monarch Flight:</strong> play a mother monarch laying eggs on milkweed, sipping nectar, dodging wasps. <strong>Milkweed Garden:</strong> RPi-powered caterpillar adventure.</p>
+    <div style="margin-top: 0.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+      <a href="https://github.com/velocirachael/Florida-Native-Garden-Manager/blob/main/monarch-game/monarch-flight.html" target="_blank" rel="noopener" style="font-size: 0.78rem; font-weight: 600;">Monarch Flight &rarr;</a>
+      <a href="https://github.com/velocirachael/Florida-Native-Garden-Manager/tree/main/rpi-game" target="_blank" rel="noopener" style="font-size: 0.78rem; font-weight: 600;">Milkweed Game &rarr;</a>
+    </div>
     <span class="card-tag tag-product">Built</span>
   </div>
 
@@ -605,6 +617,13 @@ footer {
     <div class="card-title">Code Enforcement Checklist</div>
     <p class="card-desc">Interactive neighborhood checklist: "Is Code Enforcement Following Through?" Twelve items across filing, investigation, communication, and resolution. Mobile-first, zero dependencies.</p>
     <span class="card-tag tag-live">Deployed</span>
+  </a>
+
+  <a href="/training/" class="card">
+    <span class="card-type">Shippable Product</span>
+    <div class="card-title">Municipal Code Enforcement Training</div>
+    <p class="card-desc">Custom training modules for code enforcement, building inspection, and compliance staff. Built from the municipality's own Code of Ordinances. Ten modules plus capstone.</p>
+    <span class="card-tag tag-product">Live Product</span>
   </a>
 
 </div>
