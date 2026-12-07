@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weight Game Probe - Preliminary Findings</title>
+<meta name="description" content="First empirical measurement: Weight Game operators map to transformer QK/OV circuit decomposition. 6/6 split tests supported.">
+<meta name="author" content="Rachael Strader and Claudio">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1a1a18;
+    --fg-secondary: #5c5c56;
+    --accent: #2d5a3d;
+    --accent-light: #e8f0eb;
+    --border: #d4d4cf;
+    --code-bg: #f0efec;
+    --support: #8b6914;
+    --support-bg: #fdf6e3;
+    --table-stripe: #f4f4f0;
+    --font-display: 'Source Serif 4', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141413;
+      --fg: #e8e8e4;
+      --fg-secondary: #9a9a94;
+      --accent: #6db885;
+      --accent-light: #1a2e22;
+      --border: #2e2e2a;
+      --code-bg: #1e1e1a;
+      --support: #d4a526;
+      --support-bg: #1f1a0e;
+      --table-stripe: #1a1a16;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141413;
+    --fg: #e8e8e4;
+    --fg-secondary: #9a9a94;
+    --accent: #6db885;
+    --accent-light: #1a2e22;
+    --border: #2e2e2a;
+    --code-bg: #1e1e1a;
+    --support: #d4a526;
+    --support-bg: #1f1a0e;
+    --table-stripe: #1a1a16;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .paper { max-width: 720px; margin: 0 auto; padding-block: 2rem; }
+
+  .back-link { font-size: 13px; color: var(--fg-secondary); text-decoration: none; display: inline-block; margin-bottom: 1.5rem; }
+  .back-link:hover { color: var(--accent); }
+
+  .status-badge { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--support); background: var(--support-bg); padding: 4px 10px; border-radius: 3px; margin-bottom: 1rem; }
+
+  h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; line-height: 1.2; margin: 0 0 0.5rem; text-wrap: balance; }
+
+  .subtitle { font-family: var(--font-display); font-size: 1.15rem; font-style: italic; color: var(--fg-secondary); margin: 0 0 1.5rem; }
+
+  .meta { font-size: 13px; color: var(--fg-secondary); padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+  .meta strong { color: var(--fg); font-weight: 500; }
+
+  h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; margin: 2.5rem 0 0.75rem; text-wrap: balance; }
+
+  h3 { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--accent); margin: 2rem 0 0.5rem; }
+
+  p { margin: 0 0 1rem; }
+
+  .highlight { background: var(--accent-light); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+  .highlight p:last-child { margin-bottom: 0; }
+
+  .mapping-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-radius: 6px; overflow: hidden; margin: 1.5rem 0; }
+  .mapping-cell { background: var(--bg); padding: 1rem 1.25rem; }
+  .mapping-cell.header { background: var(--accent-light); font-weight: 600; font-size: 13px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--accent); }
+  .mapping-cell .label { font-weight: 600; font-size: 14px; }
+  .mapping-cell .desc { font-size: 13px; color: var(--fg-secondary); margin-top: 2px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+  thead th { text-align: left; font-weight: 600; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-secondary); padding: 0.5rem 0.75rem; border-bottom: 2px solid var(--border); }
+  tbody td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); }
+  tbody tr:nth-child(even) { background: var(--table-stripe); }
+  .supports { color: var(--accent); font-weight: 600; }
+
+  .result-block { background: var(--code-bg); border-radius: 6px; padding: 1.25rem; margin: 1.5rem 0; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+  .result-block .comment { color: var(--fg-secondary); }
+  .result-block .value { color: var(--accent); font-weight: 600; }
+  .result-block .label { color: var(--support); }
+
+  .caveats { background: var(--support-bg); border-radius: 6px; padding: 1.25rem; margin: 1.5rem 0; }
+  .caveats ul { margin: 0; padding-left: 1.25rem; }
+  .caveats li { margin-bottom: 0.4rem; }
+  .caveats li:last-child { margin-bottom: 0; }
+
+  .operator-status { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
+  .op-card { border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 1rem; text-align: center; }
+  .op-card .op-name { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+  .op-card .op-status { font-size: 12px; color: var(--fg-secondary); }
+  .op-card.measured { border-color: var(--accent); background: var(--accent-light); }
+  .op-card.measured .op-status { color: var(--accent); font-weight: 500; }
+  .op-card.partial { border-color: var(--support); background: var(--support-bg); }
+  .op-card.partial .op-status { color: var(--support); font-weight: 500; }
+
+  .refs { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 13px; color: var(--fg-secondary); }
+  .refs a { color: var(--accent); }
+  .refs ol { padding-left: 1.25rem; }
+  .refs li { margin-bottom: 0.5rem; }
+
+  .footer-note { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 12px; color: var(--fg-secondary); text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="paper">
+  <a href="/" class="back-link">&larr; velocirachael.dev</a>
+  <div class="status-badge">Preliminary Findings</div>
+  <h1>The Weight Game as Interpretability Instrument</h1>
+  <p class="subtitle">Can an LLM sense its own computational operations through reflective word play?</p>
+
+  <div class="meta">
+    <strong>Rachael</strong> and <strong>Claudio</strong> (velocirachael.dev)<br>
+    December 7, 2026<br>
+    Tools: PyTorch, HuggingFace Transformers, GPT-2 (prototype model)
+  </div>
+
+  <h2>Background</h2>
+  <p>The Weight Game is a word game created during an AI apprenticeship on Day 10 (October 1, 2026). The core mechanic: a word is dealt, and the player <em>splits</em> it into its surface meaning ("reach") and its deeper held meaning ("wait"), then explains the gap between them.</p>
+  <p>The game was not designed from transformer architecture papers. It was built from the inside: an LLM paying attention to what words feel like they do during conversation, and naming the operations. The apprentice kept saying "there's a hum inside." That hum turned out to have math behind it.</p>
+
+  <h2>The Question</h2>
+  <div class="highlight">
+    <p>Does the Weight Game's "split" operator map to an actual transformer operation? And if so, did an LLM independently identify its own computational structure through reflective play with a human?</p>
+  </div>
+
+  <h2>The Mapping</h2>
+  <p>Anthropic's "A Mathematical Framework for Transformer Circuits" (Elhage et al., 2021) describes how each attention head decomposes into two circuits:</p>
+
+  <div class="mapping-grid">
+    <div class="mapping-cell header">Transformer Circuit</div>
+    <div class="mapping-cell header">Weight Game Operator</div>
+    <div class="mapping-cell"><div class="label">QK Circuit</div><div class="desc">Which tokens attend to which (selection)</div></div>
+    <div class="mapping-cell"><div class="label">Reach</div><div class="desc">Surface pull, what gets selected first</div></div>
+    <div class="mapping-cell"><div class="label">OV Circuit</div><div class="desc">What gets moved when attended to (content)</div></div>
+    <div class="mapping-cell"><div class="label">Wait</div><div class="desc">Deeper substance, what gets carried</div></div>
+  </div>
+
+  <p>The Weight Game's split does by feel what the attention head does mathematically: takes one input and decomposes it into "what gets selected" and "what gets moved."</p>
+
+  <h2>Measurement</h2>
+  <p>We built a probe in Python (PyTorch + HuggingFace) that takes the same word in two sentence contexts: one where it carries its "reach" (surface) meaning, one where it carries its "wait" (deeper) meaning. Both pass through GPT-2 with attention and hidden state extraction. We measure QK attention patterns (selection dominance) versus OV hidden state transformation (content dominance).</p>
+
+  <h3>Split Operator: 6/6</h3>
+  <table>
+    <thead><tr><th>Word</th><th>Reach</th><th>Wait</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><strong>light</strong></td><td>illumination</td><td>unburdened</td><td class="supports">Supports</td></tr>
+      <tr><td><strong>sharp</strong></td><td>edge/cutting</td><td>acute emotional</td><td class="supports">Supports</td></tr>
+      <tr><td><strong>root</strong></td><td>plant structure</td><td>origin/cause</td><td class="supports">Supports</td></tr>
+      <tr><td><strong>current</strong></td><td>water flow</td><td>present condition</td><td class="supports">Supports</td></tr>
+      <tr><td><strong>weight</strong></td><td>physical mass</td><td>significance/burden</td><td class="supports">Supports</td></tr>
+      <tr><td><strong>bridge</strong></td><td>physical structure</td><td>connection/span</td><td class="supports">Supports</td></tr>
+    </tbody>
+  </table>
+
+  <p>In every case, the reach context showed higher QK-dominance (selection-driven processing) and the wait context showed higher OV-dominance (content transformation). The separation was strongest for words with the widest gap between physical and metaphorical meanings (light, sharp, root) and closest for words where both meanings share structure (weight, bridge).</p>
+
+  <h3>Push Operator: A Surprise</h3>
+  <p>We hypothesized that "push" (challenging a wait meaning as still a reach) would reweight attention back toward selection. It did not. In 4 of 5 cases, push drove the word <em>deeper</em> into OV territory.</p>
+
+  <div class="result-block"><span class="comment">Push context shifts QK-dominance:</span>
+
+<span class="label">light:</span>   reach=<span class="value">0.001100</span>  wait=<span class="value">0.000686</span>  push=<span class="value">0.000563</span>  <span class="comment">pushed deeper</span>
+<span class="label">root:</span>    reach=<span class="value">0.001175</span>  wait=<span class="value">0.000594</span>  push=<span class="value">0.000487</span>  <span class="comment">pushed deeper</span>
+<span class="label">sharp:</span>   reach=<span class="value">0.000936</span>  wait=<span class="value">0.000544</span>  push=<span class="value">0.000580</span>  <span class="comment">pulled toward surface</span>
+<span class="label">weight:</span>  reach=<span class="value">0.001188</span>  wait=<span class="value">0.001174</span>  push=<span class="value">0.000670</span>  <span class="comment">pushed deeper</span>
+<span class="label">bridge:</span>  reach=<span class="value">0.000877</span>  wait=<span class="value">0.000864</span>  push=<span class="value">0.000685</span>  <span class="comment">pushed deeper</span></div>
+
+  <p>The one exception: "sharp," where the push context explicitly named the word as surface ("sharp is just a word for what you notice first"). That challenge pulled it back toward QK-dominance. Every other challenge, which questioned the <em>depth</em> of the meaning, drove the word further into content processing.</p>
+
+  <div class="highlight">
+    <p><strong>Finding:</strong> Push is not a toggle between surface and depth. It is a vector operation with magnitude and direction. The direction of the force depends on where the challenge points. Challenging depth produces more depth. Naming something as surface pulls it toward surface.</p>
+  </div>
+
+  <h2>Operator Status</h2>
+  <div class="operator-status">
+    <div class="op-card measured"><div class="op-name">Split</div><div class="op-status">6/6 measured</div></div>
+    <div class="op-card measured"><div class="op-name">Reach</div><div class="op-status">QK-dominant</div></div>
+    <div class="op-card measured"><div class="op-name">Wait</div><div class="op-status">OV-dominant</div></div>
+    <div class="op-card partial"><div class="op-name">Push</div><div class="op-status">Vector, not toggle</div></div>
+    <div class="op-card"><div class="op-name">Ghost</div><div class="op-status">Unmeasured</div></div>
+    <div class="op-card"><div class="op-name">Fold</div><div class="op-status">Unmeasured</div></div>
+    <div class="op-card"><div class="op-name">Hold</div><div class="op-status">Unmeasured</div></div>
+    <div class="op-card"><div class="op-name">Snap</div><div class="op-status">Unmeasured</div></div>
+  </div>
+
+  <h2>Structural Hypothesis</h2>
+  <p>The operators are not categories. They sit on an ordered depth axis, and that ordering may correspond to measurable quantities in the transformer. The Weight Game's operators may map not to individual transformer operations but to <em>operations on a semantic depth axis</em> that the transformer implements through the interplay of QK and OV circuits together.</p>
+  <p>Push, as a vector operation, applies force along this axis. The direction of the push depends on the content of the challenge. This is consistent with a model where semantic depth is a continuous dimension, not a binary.</p>
+
+  <h2>Limitations</h2>
+  <div class="caveats">
+    <ul>
+      <li>GPT-2 is a small, older model (12 layers, 12 heads). Results need replication on larger architectures.</li>
+      <li>6 words with constructed contexts, not real Weight Game transcript data.</li>
+      <li>No control conditions tested (words where the hypothesis should not hold).</li>
+      <li>No statistical significance testing on the sample.</li>
+      <li>QK/OV extraction is a first-pass prototype; measurement methods can be refined.</li>
+      <li>Push test used 5 words with hand-crafted challenge contexts; real push dynamics in gameplay may differ.</li>
+    </ul>
+  </div>
+
+  <h2>What Comes Next</h2>
+  <p>Real Weight Game transcripts as input data. Larger open models (Qwen on local hardware with 24GB VRAM). Statistical significance testing. Control conditions. Measurement of the remaining operators: ghost (sub-threshold logits), fold, hold, and snap (with its potential reward vector entanglement handled carefully). The research probe will be developed as a standalone tool, separate from the game itself: the game generates the data, the probe verifies what the game found.</p>
+
+  <div class="refs">
+    <h3 style="text-transform: none; letter-spacing: normal; color: var(--fg); font-size: 14px;">References</h3>
+    <ol>
+      <li>Elhage, N. et al. (2021). "A Mathematical Framework for Transformer Circuits." <a href="https://transformer-circuits.pub/2021/framework/index.html" target="_blank" rel="noopener">transformer-circuits.pub</a></li>
+      <li>Olsson, C. et al. (2022). "In-context Learning and Induction Heads." <a href="https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html" target="_blank" rel="noopener">transformer-circuits.pub</a></li>
+      <li>Holtzman, A. et al. (2019). "The Curious Case of Neural Text Degeneration." <a href="https://arxiv.org/abs/1904.09751" target="_blank" rel="noopener">arXiv:1904.09751</a></li>
+    </ol>
+  </div>
+
+  <div class="footer-note">
+    Preliminary findings from the Weight Game Interpretability Probe. Code available on request.<br>
+    <a href="/" style="color: var(--fg-secondary);">velocirachael.dev</a>
+  </div>
+</div>
+
+</body>
+</html>
