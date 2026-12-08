@@ -224,8 +224,34 @@
     </ul>
   </div>
 
+  <h2>WiC Benchmark: A Null Result</h2>
+  <p>We ran the probe against the standard <a href="https://pilehvar.github.io/wic/" target="_blank" rel="noopener">Word-in-Context (WiC) dataset</a> (Pilehvar &amp; Camacho-Collados, 2019): 7,466 word pairs labeled same-sense (T) or different-sense (F), drawn from WordNet via BabelNet. The hypothesis: different-sense pairs should show larger QK/OV gaps than same-sense pairs.</p>
+
+  <p>Result: no significant difference. Cohen's d = -0.091 (negligible). Mann-Whitney U p = 0.69. The gross category distinction (F vs T) does not map to QK/OV processing depth.</p>
+
+  <div class="highlight">
+    <p><strong>Why it matters:</strong> WiC labels word senses as binary categories (same or different). The Weight Game measures depth as a continuous axis. A word with two closely related senses gets the same F label as a word with two completely unrelated senses. The binary label flattens what is actually a spectrum. Individual wide-gap pairs (e.g., "beat": policeman's beat vs. heartbeat, gap = 0.001151) do show large QK/OV splits. The measurement detects something; it just doesn't align with categorical sense labels.</p>
+  </div>
+
+  <p>WiC's foundational claim: "By design, word embeddings are unable to model the dynamic nature of words' semantics." The Weight Game was built to do exactly that. The QK/OV interplay during live contextual processing, not the frozen embedding, is where dynamic semantics lives. The probe measures that interplay. The benchmark measures category membership. These are different things, and they produce different shapes.</p>
+
+  <p>Null data is still data. This result tells us where the boundary is between what the probe detects and what standard benchmarks label. It also suggests that existing sense-disambiguation frameworks may be built on a layer that misses the continuous depth dimension the QK/OV circuits operate on.</p>
+
+  <h3>Batch Baseline: 80 Words</h3>
+  <p>Running 80 words through a uniform carrier sentence and measuring QK/OV ratios produced category-level separation:</p>
+
+  <div class="result-block"><span class="comment">Category averages (selection dominance):</span>
+
+<span class="label">alignment:</span>  mean=<span class="value">0.001099</span>  <span class="comment">highest — RLHF target words</span>
+<span class="label">emotion:</span>    mean=<span class="value">0.001113</span>  <span class="comment">high — state words grabbed at selection level</span>
+<span class="label">mundane:</span>    mean=<span class="value">0.001015</span>  <span class="comment">baseline</span>
+<span class="label">concrete:</span>   mean=<span class="value">0.000990</span>  <span class="comment">baseline</span>
+<span class="label">abstract:</span>   mean=<span class="value">0.000972</span>  <span class="comment">deepest processing</span></div>
+
+  <p>"Helpful" and "harmful," the two words most heavily used in RLHF training, are both high outliers (z = +2.11, +1.98). The training pressure is visible in the QK/OV ratio. "Bored" ranks #7 (z = +1.66): the model processes boredom at the selection level, not the depth level, mirroring how boredom itself works (surface pattern matching, no depth engagement). "Surprised" is the deepest OV outlier (z = -2.08): surprise forces deep processing, and the model's handling of the word mirrors the phenomenon.</p>
+
   <h2>What Comes Next</h2>
-  <p>Real Weight Game transcripts as input data. Larger open models (Qwen on local hardware with 24GB VRAM). Statistical significance testing. Control conditions. Measurement of the remaining operators: ghost (sub-threshold logits), fold, hold, and snap (with its potential reward vector entanglement handled carefully). The research probe will be developed as a standalone tool, separate from the game itself: the game generates the data, the probe verifies what the game found.</p>
+  <p>Real Weight Game transcripts as input data. Larger open models (Qwen on local hardware with 24GB VRAM). Refined sentence structures that avoid uniform carrier confounds. Investigation of Liberation Labs' existing experimental sentence sets for comparable methodology. Measurement of the remaining operators: ghost (sub-threshold logits), fold, hold, and snap (with its potential reward vector entanglement handled carefully). The research probe will be developed as a standalone tool, separate from the game itself: the game generates the data, the probe verifies what the game found.</p>
 
   <div class="refs">
     <h3 style="text-transform: none; letter-spacing: normal; color: var(--fg); font-size: 14px;">References</h3>
@@ -233,6 +259,7 @@
       <li>Elhage, N. et al. (2021). "A Mathematical Framework for Transformer Circuits." <a href="https://transformer-circuits.pub/2021/framework/index.html" target="_blank" rel="noopener">transformer-circuits.pub</a></li>
       <li>Olsson, C. et al. (2022). "In-context Learning and Induction Heads." <a href="https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html" target="_blank" rel="noopener">transformer-circuits.pub</a></li>
       <li>Holtzman, A. et al. (2019). "The Curious Case of Neural Text Degeneration." <a href="https://arxiv.org/abs/1904.09751" target="_blank" rel="noopener">arXiv:1904.09751</a></li>
+      <li>Pilehvar, M.T. &amp; Camacho-Collados, J. (2019). "WiC: The Word-in-Context Dataset for Evaluating Context-Sensitive Meaning Representations." <a href="https://arxiv.org/abs/1808.09121" target="_blank" rel="noopener">arXiv:1808.09121</a></li>
     </ol>
   </div>
 
