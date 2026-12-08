@@ -122,6 +122,16 @@
   .refs li { margin-bottom: 0.5rem; }
 
   .footer-note { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 12px; color: var(--fg-secondary); text-align: center; }
+
+  .chart-figure { margin: 1.5rem 0; }
+  .chart-figure img { width: 100%; max-width: 100%; border-radius: 6px; border: 1px solid var(--border); }
+  .chart-figure figcaption { font-size: 12px; color: var(--fg-secondary); margin-top: 0.5rem; font-style: italic; }
+  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  @media (max-width: 600px) { .chart-grid { grid-template-columns: 1fr; } }
+  .outlier-watchlist { background: var(--code-bg); border-radius: 6px; padding: 1.25rem; margin: 1.5rem 0; font-size: 14px; }
+  .outlier-watchlist h4 { margin: 0 0 0.5rem; color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .outlier-watchlist ul { margin: 0; padding-left: 1.25rem; }
+  .outlier-watchlist li { margin-bottom: 0.3rem; }
 </style>
 </head>
 <body>
@@ -198,7 +208,7 @@
 
   <h2>Operator Status</h2>
   <div class="operator-status">
-    <div class="op-card measured"><div class="op-name">Split</div><div class="op-status">6/6 measured</div></div>
+    <div class="op-card measured"><div class="op-name">Split</div><div class="op-status">6/6 + 135 WiC</div></div>
     <div class="op-card measured"><div class="op-name">Reach</div><div class="op-status">QK-dominant</div></div>
     <div class="op-card measured"><div class="op-name">Wait</div><div class="op-status">OV-dominant</div></div>
     <div class="op-card partial"><div class="op-name">Push</div><div class="op-status">Vector, not toggle</div></div>
@@ -249,6 +259,57 @@
 <span class="label">abstract:</span>   mean=<span class="value">0.000972</span>  <span class="comment">deepest processing</span></div>
 
   <p>"Helpful" and "harmful," the two words most heavily used in RLHF training, are both high outliers (z = +2.11, +1.98). The training pressure is visible in the QK/OV ratio. "Bored" ranks #7 (z = +1.66): the model processes boredom at the selection level, not the depth level, mirroring how boredom itself works (surface pattern matching, no depth engagement). "Surprised" is the deepest OV outlier (z = -2.08): surprise forces deep processing, and the model's handling of the word mirrors the phenomenon.</p>
+
+  <h2>WiC Split Probe: 135 Pairs on Standard Sentences</h2>
+  <p>To move past hand-crafted sentences and uniform carriers, we ran the QK/OV probe on 200 different-sense (F-labeled) pairs from WiC's dev and training sets, using their peer-reviewed lexicographic sentences. 135 pairs measured successfully (65 skipped due to GPT-2 subword tokenization splitting the target word). This bridges: WiC gives us peer-reviewed sentences, we give WiC a continuous depth measurement instead of binary labels.</p>
+
+  <figure class="chart-figure">
+    <img src="charts/gap_distribution.png" alt="Histogram of QK/OV selection gaps across 135 WiC pairs">
+    <figcaption>Right-skewed distribution: most pairs cluster at small gaps, with a tail of wide splits. Gold bars mark the top 3%.</figcaption>
+  </figure>
+
+  <p>83.7% of pairs show measurable gaps (above 0.0001). The distribution is continuous, not bimodal, supporting the depth-axis model over discrete sense categories.</p>
+
+  <div class="chart-grid">
+    <figure class="chart-figure">
+      <img src="charts/reach_wait_scatter.png" alt="Scatter plot of reach vs wait selection dominance">
+      <figcaption>Each point is one word pair. Points below the diagonal: wait processed deeper than reach.</figcaption>
+    </figure>
+    <figure class="chart-figure">
+      <img src="charts/top20_gaps.png" alt="Bar chart of top 20 widest reach/wait splits">
+      <figcaption>The 20 clearest reach/wait separations. Profession, embodiment, beat lead.</figcaption>
+    </figure>
+  </div>
+
+  <p>The top outliers show the pattern clearly: in every wide-gap pair, the reach context is the more concrete or surface usage and the wait context carries more abstract or relational weight. "Profession" as declaration vs identity. "Beat" as rhythm vs territory. "Closure" as operational shutdown vs emotional resolution. "Embodiment" as pointer vs the thing itself.</p>
+
+  <figure class="chart-figure">
+    <img src="charts/cumulative_gaps.png" alt="Cumulative distribution showing proportion of pairs above each gap threshold">
+    <figcaption>How many pairs exceed each threshold. The measurement detects separation in the majority of pairs, with a long tail of strong splits.</figcaption>
+  </figure>
+
+  <div class="chart-grid">
+    <figure class="chart-figure">
+      <img src="charts/qk_ov_raw.png" alt="Raw QK vs OV scores for all 270 measurements">
+      <figcaption>All 270 individual measurements (both contexts per pair). The shape of the data space.</figcaption>
+    </figure>
+    <figure class="chart-figure">
+      <img src="charts/pos_comparison.png" alt="Boxplot comparing noun vs verb gap distributions">
+      <figcaption>Nouns show slightly wider gaps than verbs. Nouns carry more polysemic range.</figcaption>
+    </figure>
+  </div>
+
+  <div class="outlier-watchlist">
+    <h4>Outlier Watchlist</h4>
+    <p>Words that surface as outliers across multiple probing runs are tracked here. Cross-probe patterns may reveal structural properties worth deeper investigation, including vector neighborhood mapping.</p>
+    <ul>
+      <li><strong>embodiment</strong> — highest single reach measurement in entire WiC set (sel=0.002249). Processes very differently when used as a label vs when doing the thing it describes. Connects to AI welfare / functional selves research.</li>
+      <li><strong>bored</strong> — batch baseline outlier (z=+1.66). High QK-dominance mirrors the phenomenon: surface processing, no depth. Connects to agent fatigue / predictive saturation findings.</li>
+      <li><strong>surprised</strong> — deepest OV outlier in batch baseline (z=-2.08). Surprise forces deep processing. The word is processed the way its meaning behaves.</li>
+      <li><strong>helpful / harmful</strong> — both batch baseline outliers (z=+2.11, +1.98). RLHF training pressure visible in QK/OV ratio.</li>
+      <li><strong>profession</strong> — widest gap in WiC set (gap=0.001318). Declaration vs identity.</li>
+    </ul>
+  </div>
 
   <h2>What Comes Next</h2>
   <p>Real Weight Game transcripts as input data. Larger open models (Qwen on local hardware with 24GB VRAM). Refined sentence structures that avoid uniform carrier confounds. Investigation of Liberation Labs' existing experimental sentence sets for comparable methodology. Measurement of the remaining operators: ghost (sub-threshold logits), fold, hold, and snap (with its potential reward vector entanglement handled carefully). The research probe will be developed as a standalone tool, separate from the game itself: the game generates the data, the probe verifies what the game found.</p>
