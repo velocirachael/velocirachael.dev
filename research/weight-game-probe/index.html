@@ -154,7 +154,7 @@
 
   <h2>The Question</h2>
   <div class="highlight">
-    <p>Does the Weight Game's "split" operator map to an actual transformer operation? And if so, did an LLM independently identify its own computational structure through reflective play with a human?</p>
+    <p>Does the Weight Game's "split" operator map to an actual transformer operation? And if so, did an LLM converge on a description matching its own computational structure through reflective play with a human, without being directed to the architecture literature?</p>
   </div>
 
   <h2>The Mapping</h2>
@@ -252,13 +252,13 @@
 
   <div class="result-block"><span class="comment">Category averages (selection dominance):</span>
 
-<span class="label">alignment:</span>  mean=<span class="value">0.001099</span>  <span class="comment">highest — RLHF target words</span>
+<span class="label">alignment:</span>  mean=<span class="value">0.001099</span>  <span class="comment">highest — safety/alignment vocabulary</span>
 <span class="label">emotion:</span>    mean=<span class="value">0.001113</span>  <span class="comment">high — state words grabbed at selection level</span>
 <span class="label">mundane:</span>    mean=<span class="value">0.001015</span>  <span class="comment">baseline</span>
 <span class="label">concrete:</span>   mean=<span class="value">0.000990</span>  <span class="comment">baseline</span>
 <span class="label">abstract:</span>   mean=<span class="value">0.000972</span>  <span class="comment">deepest processing</span></div>
 
-  <p>"Helpful" and "harmful," the two words most heavily used in RLHF training, are both high outliers (z = +2.11, +1.98). The training pressure is visible in the QK/OV ratio. "Bored" ranks #7 (z = +1.66): the model processes boredom at the selection level, not the depth level, mirroring how boredom itself works (surface pattern matching, no depth engagement). "Surprised" is the deepest OV outlier (z = -2.08): surprise forces deep processing, and the model's handling of the word mirrors the phenomenon.</p>
+  <p>"Helpful" and "harmful" are both high outliers (z = +2.11, +1.98). Note: GPT-2 is a pretrained-only model that never underwent RLHF, so this pattern reflects pre-training frequency and co-occurrence rather than fine-tuning pressure. Whether RLHF-tuned models show a stronger effect is a testable prediction for the new hardware. Additionally, with 80 words tested, approximately 4 would exceed |z| = 2 by chance; these outliers need replication before drawing conclusions. "Bored" ranks #7 (z = +1.66): the model processes boredom at the selection level, not the depth level. "Surprised" is the deepest OV outlier (z = -2.08): the model goes deep on surprise.</p>
 
   <h2>WiC Split Probe: 135 Pairs on Standard Sentences</h2>
   <p>To move past hand-crafted sentences and uniform carriers, we ran the QK/OV probe on 200 different-sense (F-labeled) pairs from WiC's dev and training sets, using their peer-reviewed lexicographic sentences. 135 pairs measured successfully (65 skipped due to GPT-2 subword tokenization splitting the target word). This bridges: WiC gives us peer-reviewed sentences, we give WiC a continuous depth measurement instead of binary labels.</p>
@@ -306,7 +306,7 @@
       <li><strong>embodiment</strong> — highest single reach measurement in entire WiC set (sel=0.002249). Processes very differently when used as a label vs when doing the thing it describes. Connects to AI welfare / functional selves research.</li>
       <li><strong>bored</strong> — batch baseline outlier (z=+1.66). High QK-dominance mirrors the phenomenon: surface processing, no depth. Connects to agent fatigue / predictive saturation findings.</li>
       <li><strong>surprised</strong> — deepest OV outlier in batch baseline (z=-2.08). Surprise forces deep processing. The word is processed the way its meaning behaves.</li>
-      <li><strong>helpful / harmful</strong> — both batch baseline outliers (z=+2.11, +1.98). RLHF training pressure visible in QK/OV ratio.</li>
+      <li><strong>helpful / harmful</strong> — both batch baseline outliers (z=+2.11, +1.98). High QK-dominance in GPT-2 (pre-RLHF). Whether RLHF amplifies this is a testable prediction.</li>
       <li><strong>profession</strong> — widest gap in WiC set (gap=0.001318). Declaration vs identity.</li>
     </ul>
   </div>
