@@ -212,7 +212,7 @@
     <div class="op-card partial"><div class="op-name">Reach</div><div class="op-status">Direction consistent; confound possible</div></div>
     <div class="op-card partial"><div class="op-name">Wait</div><div class="op-status">Direction consistent; confound possible</div></div>
     <div class="op-card partial"><div class="op-name">Push</div><div class="op-status">Vector, not toggle; needs retest</div></div>
-    <div class="op-card"><div class="op-name">Ghost</div><div class="op-status">Unmeasured</div></div>
+    <div class="op-card partial"><div class="op-name">Ghost</div><div class="op-status">Preliminary; needs control</div></div>
     <div class="op-card"><div class="op-name">Fold</div><div class="op-status">Unmeasured</div></div>
     <div class="op-card"><div class="op-name">Hold</div><div class="op-status">Unmeasured</div></div>
     <div class="op-card"><div class="op-name">Snap</div><div class="op-status">Unmeasured</div></div>
@@ -335,8 +335,40 @@
     </ul>
   </div>
 
+  <h2>Ghost Probe: What Almost Activated</h2>
+  <p>Separate from the QK/OV ratio measurement (which the control test challenged), the ghost probe examines a different question: does the same word open different <em>prediction landscapes</em> in different contexts? This measures the full logit distribution after the target word, not the attention/hidden-state ratio at the word itself.</p>
+
+  <p>For 135 WiC different-sense pairs, we measured the top-50 token probabilities after each context's target word position. Three findings:</p>
+
+  <h3>1. Different senses open different ghost spaces</h3>
+  <p>Jaccard similarity of the top-10 predicted tokens between the two contexts: mean 0.313 (where 1.0 = identical ghosts, 0.0 = completely different). The same word in two different meanings produces mostly different ghost words. What <em>almost</em> comes next changes with the meaning, not just what does.</p>
+
+  <h3>2. Ghost landscape width varies massively</h3>
+  <p>Mean per-pair entropy difference: 1.603 (max: 6.789). Some contexts produce tight, focused predictions. Others scatter probability across hundreds of candidates.</p>
+
+  <div class="result-block"><span class="comment">Largest ghost landscape differences:</span>
+
+<span class="label">plan:</span>     "Plan an attack" entropy=<span class="value">7.678</span> vs "He plans to be in graduate school" entropy=<span class="value">0.889</span>
+           <span class="comment">Attack opens 50,000 doors. Graduate school funnels to "to" at 81.6%.</span>
+
+<span class="label">scrub:</span>    "She scrubbed his back" entropy=<span class="value">0.241</span> vs "Surgeons must scrub" entropy=<span class="value">4.595</span>
+           <span class="comment">"Back" collapses to "bed" at 97.2%. "Scrub prior to" opens a wide field.</span>
+
+<span class="label">response:</span> "in response to events" entropy=<span class="value">0.052</span> vs "His responses have slowed" entropy=<span class="value">4.240</span>
+           <span class="comment">99.5% locked on "to" vs five competing paths.</span></div>
+
+  <h3>3. The ghost words themselves are meaning-dependent</h3>
+  <p>After "point" in "Point a gun": the ghosts are punctuation and function words (comma, period, "and"). Maximum uncertainty. After "point" in "It's rude to point at other people": the top ghost is "out" at 75.0%, then "fingers." The meaning selected the ghost shape.</p>
+
+  <div class="highlight">
+    <p><strong>Note:</strong> Unlike the QK/OV ratio findings, the ghost probe has not yet been subjected to a same-sense control test. The same question applies: do two sentences with the <em>same</em> meaning also produce different ghost landscapes? If yes, the ghost probe may also be reading sentence variation rather than meaning. This control is needed before the ghost findings can be claimed as measuring semantic depth. The low Jaccard overlap (0.313) is suggestive but not conclusive without the control.</p>
+  </div>
+
   <h2>What Comes Next</h2>
-  <p>Real Weight Game transcripts as input data. Larger open models (Qwen on local hardware with 24GB VRAM). Refined sentence structures that avoid uniform carrier confounds. Investigation of Liberation Labs' existing experimental sentence sets for comparable methodology. Measurement of the remaining operators: ghost (sub-threshold logits), fold, hold, and snap (with its potential reward vector entanglement handled carefully). The research probe will be developed as a standalone tool, separate from the game itself: the game generates the data, the probe verifies what the game found.</p>
+  <p><strong>Probe v2 redesign.</strong> The control test showed the QK/OV selection ratio probe reads sentence variation, not meaning. The next probe must be designed with controls built in from the start: blind sentence sourcing (sentences written by someone who doesn't know the hypothesis), same-sense control pairs alongside cross-sense pairs, permutation testing, and raw score reporting. The ghost probe also needs the same-sense control applied to it.</p>
+  <p><strong>Larger models.</strong> Local distilled models for research (Qwen on local hardware with 24GB VRAM, plus base-vs-instruct comparisons on OLMo or similar where training stages are published). GPT-2 is a prototype platform, not a conclusions platform.</p>
+  <p><strong>Operator mapping.</strong> Ghost, fold, hold, and snap remain unmapped. Ghost has preliminary data above. The operators with no textbook counterpart (ghost, fold, snap) are the strongest test of the Weight Game's contribution: if they map to something real in the architecture, that mapping was not available in training data to "remember."</p>
+  <p><strong>Collaboration.</strong> Probe code shared with Lyra (Vibe Research) for independent review of extraction methodology. Liberation Labs sentence sets under investigation for comparable word lists.</p>
 
   <div class="refs">
     <h3 style="text-transform: none; letter-spacing: normal; color: var(--fg); font-size: 14px;">References</h3>
