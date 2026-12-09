@@ -208,10 +208,10 @@
 
   <h2>Operator Status</h2>
   <div class="operator-status">
-    <div class="op-card measured"><div class="op-name">Split</div><div class="op-status">6/6 + 135 WiC</div></div>
-    <div class="op-card measured"><div class="op-name">Reach</div><div class="op-status">QK-dominant</div></div>
-    <div class="op-card measured"><div class="op-name">Wait</div><div class="op-status">OV-dominant</div></div>
-    <div class="op-card partial"><div class="op-name">Push</div><div class="op-status">Vector, not toggle</div></div>
+    <div class="op-card partial"><div class="op-name">Split</div><div class="op-status">Control failed; redesign needed</div></div>
+    <div class="op-card partial"><div class="op-name">Reach</div><div class="op-status">Direction consistent; confound possible</div></div>
+    <div class="op-card partial"><div class="op-name">Wait</div><div class="op-status">Direction consistent; confound possible</div></div>
+    <div class="op-card partial"><div class="op-name">Push</div><div class="op-status">Vector, not toggle; needs retest</div></div>
     <div class="op-card"><div class="op-name">Ghost</div><div class="op-status">Unmeasured</div></div>
     <div class="op-card"><div class="op-name">Fold</div><div class="op-status">Unmeasured</div></div>
     <div class="op-card"><div class="op-name">Hold</div><div class="op-status">Unmeasured</div></div>
@@ -233,6 +233,30 @@
       <li>Push test used 5 words with hand-crafted challenge contexts; real push dynamics in gameplay may differ.</li>
     </ul>
   </div>
+
+  <h2>Control Test: Same-Sense vs Cross-Sense Gaps</h2>
+  <p>Following test-design feedback from Lyra (Vibe Research), we ran the control that could invalidate the 6/6 finding. For each of the original 6 words, we constructed two literal sentences (reach vs reach) and two figurative sentences (wait vs wait), then compared same-sense gaps against cross-sense gaps.</p>
+
+  <p>If the probe detects meaning: cross-sense gaps should be reliably larger than same-sense gaps. If the probe is reading sentence variation: the gaps should be comparable.</p>
+
+  <div class="result-block"><span class="comment">Same-sense vs cross-sense gaps:</span>
+
+<span class="label">light:</span>    same=<span class="value">0.000294</span>  cross=<span class="value">0.000276</span>  ratio=<span class="value">0.94x</span>
+<span class="label">sharp:</span>    same=<span class="value">0.000350</span>  cross=<span class="value">0.000216</span>  ratio=<span class="value">0.62x</span>
+<span class="label">root:</span>     same=<span class="value">0.000388</span>  cross=<span class="value">0.000290</span>  ratio=<span class="value">0.75x</span>
+<span class="label">current:</span>  same=<span class="value">0.000154</span>  cross=<span class="value">0.000121</span>  ratio=<span class="value">0.79x</span>
+<span class="label">weight:</span>   same=<span class="value">0.000405</span>  cross=<span class="value">0.000260</span>  ratio=<span class="value">0.64x</span>
+<span class="label">bridge:</span>   same=<span class="value">0.000094</span>  cross=<span class="value">0.000107</span>  ratio=<span class="value">1.14x</span>
+
+<span class="comment">Mean ratio: 0.81x  |  Mann-Whitney p=0.91  |  0/6 words pass</span></div>
+
+  <div class="highlight">
+    <p><strong>Result: the control sank the original claim.</strong> Same-sense gaps are the same size or larger than cross-sense gaps. The probe is measuring sentence variation, not meaning. The 6/6 finding was real in the numbers but the explanation was wrong: any two different sentences produce different QK/OV profiles, regardless of whether the word's sense changed.</p>
+  </div>
+
+  <p>One signal persists: the <em>direction</em> (mean reach sel > mean wait sel) held 6/6. This consistency may reflect something real about how literal vs figurative contexts are structured, or it may reflect a systematic bias in the hand-crafted sentences (literal sentences tend to be shorter and more concrete). Sentence construction by the hypothesis-aware experimenter is a confound. The next iteration needs blind sentence sourcing.</p>
+
+  <p>This control is what Lyra called "a test that could have failed is what makes a pass mean something." This test did not pass. The probe needs redesign before operator cards can be claimed as measured.</p>
 
   <h2>WiC Benchmark: A Null Result</h2>
   <p>We ran the probe against the standard <a href="https://pilehvar.github.io/wic/" target="_blank" rel="noopener">Word-in-Context (WiC) dataset</a> (Pilehvar &amp; Camacho-Collados, 2019): 7,466 word pairs labeled same-sense (T) or different-sense (F), drawn from WordNet via BabelNet. The hypothesis: different-sense pairs should show larger QK/OV gaps than same-sense pairs.</p>
